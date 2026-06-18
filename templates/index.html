@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Predição de Vacinação H1N1</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; padding: 40px; color: #334155;}
+        .container { background: white; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1); }
+        h1 { color: #0f172a; font-size: 24px; text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px;}
+        label { display: block; margin-top: 20px; font-weight: 600; }
+        select { width: 100%; padding: 12px; margin-top: 8px; border-radius: 6px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 16px;}
+        button { margin-top: 30px; width: 100%; padding: 14px; background-color: #0ea5e9; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;}
+        button:hover { background-color: #0284c7; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Análise de Risco de Abandono Vacinal</h1>
+    
+    <form action="/predict" method="POST">
+        
+        <label>1. Qual a faixa etária do paciente?</label>
+        <select name="idade">
+            <option value="0">18 a 34 Anos</option>
+            <option value="1">35 a 44 Anos</option>
+            <option value="2">45 a 54 Anos</option>
+            <option value="3">55 a 64 Anos</option>
+            <option value="4">65 Anos ou mais</option>
+        </select>
+
+        <label>2. Qual o nível de escolaridade?</label>
+        <select name="escolaridade">
+            <option value="1">Ensino Médio Incompleto</option>
+            <option value="0">Ensino Médio Completo</option>
+            <option value="3">Ensino Superior Incompleto</option>
+            <option value="2">Ensino Superior Completo</option>
+        </select>
+
+        <label>3. Recebeu recomendação médica para a vacina?</label>
+        <select name="recomendacao">
+            <option value="1">Sim</option>
+            <option value="0">Não</option>
+        </select>
+
+        <label>4. Tem o hábito de usar máscara?</label>
+        <select name="mascara">
+            <option value="1">Sim</option>
+            <option value="0">Não</option>
+        </select>
+
+        <label>5. Qual a percepção sobre o risco da doença?</label>
+        <select name="risco">
+            <option value="5">Muito Alto</option>
+            <option value="4">Alto</option>
+            <option value="3">Moderado</option>
+            <option value="2">Baixo</option>
+            <option value="1">Muito Baixo</option>
+        </select>
+
+        <button type="submit">Processar na Rede Neural</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+static/shap_plot.png
+
+venv/
+.venv/
+env/
+
+Thumbs.db
+.DS_Store

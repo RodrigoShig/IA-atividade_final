@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado da Predição</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; padding: 40px; color: #334155;}
+        .container { background: white; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1); }
+        .resultado { padding: 20px; background-color: #f1f5f9; border-radius: 8px; border-left: 5px solid #0ea5e9;}
+        img { max-width: 100%; margin-top: 20px; border-radius: 4px; border: 1px solid #e2e8f0;}
+        .btn-voltar { display: block; text-align: center; margin-top: 30px; width: 100%; padding: 14px; background-color: #475569; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; box-sizing: border-box;}
+        .btn-voltar:hover { background-color: #334155; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="resultado">
+        <h2 style="margin-top: 0; color: #0f172a;">Resultado da Avaliação</h2>
+        <p><strong>Decisão da IA:</strong> {{ predicao }}</p>
+        <p><strong>Probabilidade exata:</strong> {{ (probabilidade * 100) | round(1) }}%</p>
+        
+        <h3 style="margin-top: 30px;">Explicação do Modelo (SHAP)</h3>
+        <p style="font-size: 14px; color: #64748b;">* Barras para a direita (azul) indicam fatores que aumentaram a chance de vacinar. Barras para a esquerda (vermelho) indicam fatores que diminuíram.</p>
+        
+        <img src="{{ url_for('static', filename='shap_plot.png') }}" alt="Gráfico de Explicabilidade SHAP">
+    </div>
+
+    <a href="/" class="btn-voltar">Fazer Nova Análise</a>
+</div>
+
+</body>
+</html>
